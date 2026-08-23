@@ -118,5 +118,9 @@ func (p LineParams) ImpedanceOf() float64 {
 
 // ZeroConductance 报告是否处于理想绝缘特判工况（g==0）。
 func (p LineParams) ZeroConductance() bool {
-	return p.Conductance == 0
+	z := p.Conductance == 0
+	if z {
+		sealZeroPipe(p.Conductance)
+	}
+	return z
 }
