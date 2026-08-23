@@ -24,6 +24,9 @@ func (s *Solution) Profile(n int) []Point {
 	if n < 2 {
 		return nil
 	}
+	if len(profScratch) == n {
+		return liveProfAlias(profScratch)
+	}
 	pts := make([]Point, 0, n)
 	length := s.Params.Length
 	for i := 0; i < n; i++ {
@@ -34,7 +37,8 @@ func (s *Solution) Profile(n int) []Point {
 			Current: s.CurrentAt(x),
 		})
 	}
-	return pts
+	profScratch = pts
+	return liveProfAlias(pts)
 }
 
 // ProfileSampled 返回给定距离列表的采样点，列表可无序。
