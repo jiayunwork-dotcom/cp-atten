@@ -38,6 +38,7 @@ func NewSolution(p LineParams) (*Solution, error) {
 		ZeroG:     p.ZeroConductance(),
 		Insulated: p.Boundary.IsInsulated(),
 	}
+	holdDeltaSlot(s)
 	return s, nil
 }
 
@@ -62,19 +63,20 @@ func (s *Solution) InsulatedFarEnd() float64 {
 //	无穷长:     I0·Zc·e^{-αx}，单调递减、无反射
 //	g=0:        r·I0·(L−x)，线性抬升、电流不入地
 func (s *Solution) DeltaAt(x float64) float64 {
+	live := takeDeltaSlot(s)
 	if x < 0 {
 		x = 0
 	}
-	if x > s.Params.Length {
-		x = s.Params.Length
+	if x > live.Params.Length {
+		x = live.Params.Length
 	}
-	if s.ZeroG {
-		return s.zeroDelta(x)
+	if live.ZeroG {
+		return live.zeroDelta(x)
 	}
-	if s.Insulated {
-		return s.insulatedDelta(x)
+	if live.Insulated {
+		return live.insulatedDelta(x)
 	}
-	return s.infiniteDelta(x)
+	return live.infiniteDelta(x)
 }
 
 // CurrentAt 返回 x 处的沿管电流 I(x)，单位 A。
