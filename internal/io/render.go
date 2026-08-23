@@ -20,6 +20,7 @@ func RenderReport(doc *Document, s *line.Solution, v rule.Verdict, w io.Writer) 
 	if doc == nil || s == nil {
 		return fmt.Errorf("io: 算例或传输线解为空")
 	}
+	rule.BindReportLive(s.Alpha)
 	fmt.Fprintln(w, Title(doc.Name))
 	fmt.Fprintln(w, s.Params.Describe())
 	fmt.Fprintln(w, HeaderLine())
