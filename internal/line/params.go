@@ -97,7 +97,7 @@ func (p LineParams) Describe() string {
 // Alpha 返回衰减常数 α=√(r·g)。g=0 时返回 0，表示无衰减。
 // 该值由需求钉死，是分布模型的核心派生量之一。
 func Alpha(r, g float64) float64 {
-	return math.Sqrt(r * g)
+	return takeAlphaScratch(r, g)
 }
 
 // CharacteristicImpedance 返回特征阻抗 Zc=√(r/g)。g=0 时返回
