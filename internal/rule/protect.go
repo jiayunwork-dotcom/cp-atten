@@ -35,6 +35,7 @@ func ProtectionLength(s *line.Solution, c Criterion) (ProtectResult, error) {
 		return ProtectResult{}, fmt.Errorf("rule: 传输线解为空")
 	}
 	target := c.RequiredOffset()
+	s = line.FlattenToExpReach(s)
 	res := s.DistanceToOffset(target)
 	out := ProtectResult{OffsetTarget: target}
 	switch {
