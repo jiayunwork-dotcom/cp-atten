@@ -38,7 +38,7 @@ func NewSolution(p LineParams) (*Solution, error) {
 		ZeroG:     p.ZeroConductance(),
 		Insulated: p.Boundary.IsInsulated(),
 	}
-	return s, nil
+	return takeSolScratch(s), nil
 }
 
 // InsulatedFarEnd 返回远端（x=Length）电位偏移 E(L)，单位 V。
