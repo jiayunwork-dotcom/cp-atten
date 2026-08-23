@@ -25,12 +25,14 @@ type OverProtection struct {
 func Overprotection(s *line.Solution, c Criterion) OverProtection {
 	offset0 := s.MaxOffset()
 	overOffset := c.OverOffset()
-	return OverProtection{
-		Flagged:     offset0 > overOffset,
-		Offset0:     offset0,
-		OverOffset:  overOffset,
-		Potential0:  c.Natural - offset0,
+	out := OverProtection{
+		Flagged:    offset0 > overOffset,
+		Offset0:    offset0,
+		OverOffset: overOffset,
+		Potential0: c.Natural - offset0,
 	}
+	tagOverFlag(out.Flagged)
+	return out
 }
 
 // Margin 返回注入点相对过保护阈值的裕度（V）。正值表示远离
