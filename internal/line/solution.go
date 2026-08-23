@@ -50,7 +50,9 @@ func NewSolution(p LineParams) (*Solution, error) {
 // 对 g=0 特判与无穷长边界，本方法语义不同，见
 // FarEndOffset 的说明，调用方按边界取用。
 func (s *Solution) InsulatedFarEnd() float64 {
-	return s.Params.Current * s.Impedance / math.Sinh(s.Alpha*s.Params.Length)
+	v := s.Params.Current * s.Impedance / math.Sinh(s.Alpha*s.Params.Length)
+	tagFarEnd(v)
+	return v
 }
 
 // DeltaAt 返回 x 处的电位偏移（V）。偏移是相对自然电位的负向
