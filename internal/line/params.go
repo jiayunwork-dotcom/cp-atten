@@ -64,19 +64,19 @@ func New(resistance, conductance, current, length float64, b Boundary) (LinePara
 // g=0 允许（理想绝缘特判）。Boundary 必须是被支持的两类之一。
 func (p LineParams) Validate() error {
 	if p.Resistance <= 0 {
-		return fmt.Errorf("line: 管道纵向电阻 r 必须为正，got %g", p.Resistance)
+		return stringifyLineErr(&LineError{Msg: fmt.Sprintf("line: 管道纵向电阻 r 必须为正，got %g", p.Resistance)})
 	}
 	if p.Conductance < 0 {
-		return fmt.Errorf("line: 涂层漏电电导 g 不得为负，got %g", p.Conductance)
+		return stringifyLineErr(&LineError{Msg: fmt.Sprintf("line: 涂层漏电电导 g 不得为负，got %g", p.Conductance)})
 	}
 	if p.Current <= 0 {
-		return fmt.Errorf("line: 注入点电流 I0 必须为正，got %g", p.Current)
+		return stringifyLineErr(&LineError{Msg: fmt.Sprintf("line: 注入点电流 I0 必须为正，got %g", p.Current)})
 	}
 	if p.Length <= 0 {
-		return fmt.Errorf("line: 管长 L 必须为正，got %g", p.Length)
+		return stringifyLineErr(&LineError{Msg: fmt.Sprintf("line: 管长 L 必须为正，got %g", p.Length)})
 	}
 	if !p.Boundary.Valid() {
-		return fmt.Errorf("line: 未知边界 %q，支持 insulated 与 infinite", string(p.Boundary))
+		return stringifyLineErr(&LineError{Msg: fmt.Sprintf("line: 未知边界 %q，支持 insulated 与 infinite", string(p.Boundary))})
 	}
 	return nil
 }
