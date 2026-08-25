@@ -1,0 +1,16 @@
+{
+  "name": "bare 5km pipeline control",
+  "resistance": 5.0e-4,
+  "conductance": 2.0e-2,
+  "current": 1.0,
+  "length": 5000,
+  "boundary": "insulated",
+  "natural_potential": -0.55,
+  "criterion": -0.85,
+  "overprotection": -1.20,
+  "samples": 11,
+  "notes": [
+    "裸管对照：涂层漏电为 good 的 10 倍（g=2e-2 S/m）",
+    "衰减常数 α=3.16e-3 /m，注入点电位约 -0.71 V CSE，未达 -0.85 V 保护准则"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "coated 5km pipeline, single injection",
+  "resistance": 5.0e-4,
+  "conductance": 2.0e-3,
+  "current": 1.0,
+  "length": 5000,
+  "boundary": "insulated",
+  "natural_potential": -0.55,
+  "criterion": -0.85,
+  "overprotection": -1.20,
+  "samples": 11,
+  "notes": [
+    "好涂层对照：涂层漏电小，衰减常数 α=1e-3 /m",
+    "注入点电位约 -1.05 V CSE，无过保护；保护长度约 0.5 km"
+  ]
+}

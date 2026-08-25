@@ -1,0 +1,16 @@
+{
+  "name": "infinite 10km pipeline model",
+  "resistance": 5.0e-4,
+  "conductance": 2.0e-3,
+  "current": 1.0,
+  "length": 10000,
+  "boundary": "infinite",
+  "natural_potential": -0.55,
+  "criterion": -0.85,
+  "overprotection": -1.20,
+  "samples": 9,
+  "notes": [
+    "无穷长边界演示：电位按 e^{-αx} 指数衰减",
+    "注入点偏移 0.5 V，保护长度约 0.51 km"
+  ]
+}
