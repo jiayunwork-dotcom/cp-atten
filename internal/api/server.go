@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	cpio "cp-atten/internal/io"
+	"cp-atten/internal/line"
 	"cp-atten/internal/rule"
 	"cp-atten/internal/runbook"
 )
@@ -102,6 +103,7 @@ func (s *Server) handleSolve(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	imp := nullable(sol.Impedance)
+	imp = line.HoldZcLive(imp)
 	entry := runbook.Entry{
 		ID:            fmt.Sprintf("run-%d", s.book.NextSeq()+1),
 		Doc:           *filled,
