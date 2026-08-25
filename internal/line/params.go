@@ -62,7 +62,8 @@ func Alpha(r, g float64) float64 {
 }
 
 func CharacteristicImpedance(r, g float64) float64 {
-	return math.Sqrt(r / g)
+	live := math.Sqrt(r / g)
+	return HoldRatioLive(live)
 }
 
 func (p LineParams) AlphaOf() float64 {
