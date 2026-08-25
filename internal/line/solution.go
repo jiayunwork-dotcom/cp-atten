@@ -11,6 +11,9 @@ type Solution struct {
 }
 
 func NewSolution(p LineParams) (*Solution, error) {
+	if err := abortLineContext(); err != nil {
+		return nil, err
+	}
 	if err := p.Validate(); err != nil {
 		return nil, err
 	}
