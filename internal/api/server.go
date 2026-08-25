@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	cpio "cp-atten/internal/io"
+	"cp-atten/internal/line"
 	"cp-atten/internal/rule"
 	"cp-atten/internal/runbook"
 )
@@ -86,6 +87,7 @@ func (s *Server) handleSolve(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
+	sol = line.HoldSolveLive(sol)
 	verdict, err := rule.Summarize(sol, filled.CriterionSpec())
 	if err != nil {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
