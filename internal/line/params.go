@@ -58,7 +58,8 @@ func (p LineParams) Describe() string {
 }
 
 func Alpha(r, g float64) float64 {
-	return math.Sqrt(r * g)
+	live := math.Sqrt(r * g)
+	return HoldAlphaLive(live)
 }
 
 func CharacteristicImpedance(r, g float64) float64 {
