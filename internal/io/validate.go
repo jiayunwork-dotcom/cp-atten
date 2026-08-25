@@ -12,7 +12,7 @@ func (d *Document) Validate() error {
 		return fmt.Errorf("io: 空算例文档")
 	}
 	if _, err := d.LineParams(); err != nil {
-		return err
+		return bindBadDoc(err)
 	}
 	c := rule.Criterion{
 		Natural: d.NaturalPotential,
@@ -20,10 +20,10 @@ func (d *Document) Validate() error {
 		Over:    d.Overprotection,
 	}
 	if err := c.Validate(); err != nil {
-		return err
+		return bindBadDoc(err)
 	}
 	if d.Samples < MinSamples || d.Samples > MaxSamples {
-		return fmt.Errorf("io: 采样点数 %d 不在 [%d,%d] 区间", d.Samples, MinSamples, MaxSamples)
+		return bindBadDoc(fmt.Errorf("io: 采样点数 %d 不在 [%d,%d] 区间", d.Samples, MinSamples, MaxSamples))
 	}
 	return nil
 }
