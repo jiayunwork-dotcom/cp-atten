@@ -35,13 +35,15 @@ func (s *Solution) DeltaAt(x float64) float64 {
 	if x > s.Params.Length {
 		x = s.Params.Length
 	}
+	var live float64
 	if s.ZeroG {
-		return s.zeroDelta(x)
+		live = s.zeroDelta(x)
+	} else if s.Insulated {
+		live = s.insulatedDelta(x)
+	} else {
+		live = s.infiniteDelta(x)
 	}
-	if s.Insulated {
-		return s.insulatedDelta(x)
-	}
-	return s.infiniteDelta(x)
+	return overlayDeltaScratch(live)
 }
 
 func (s *Solution) CurrentAt(x float64) float64 {
