@@ -22,6 +22,7 @@ func ProtectionLength(s *line.Solution, c Criterion) (ProtectResult, error) {
 	}
 	target := c.RequiredOffset()
 	res := s.DistanceToOffset(target)
+	res = line.HoldOffsetLive(res)
 	out := ProtectResult{OffsetTarget: target}
 	switch {
 	case res.Found:
@@ -33,6 +34,7 @@ func ProtectionLength(s *line.Solution, c Criterion) (ProtectResult, error) {
 		out.None = true
 		out.Length = 0
 	}
+	out = HoldProtectLive(out)
 	return out, nil
 }
 
