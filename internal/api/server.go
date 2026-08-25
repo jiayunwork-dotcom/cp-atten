@@ -155,7 +155,7 @@ func (s *Server) handleCheck(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, checks)
+	writeJSON(w, http.StatusOK, rule.HoldCheckLive(checks))
 }
 
 func readJSON(r *http.Request, v interface{}) error {
